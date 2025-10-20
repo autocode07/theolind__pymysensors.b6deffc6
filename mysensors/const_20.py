@@ -299,14 +299,28 @@ VALID_TYPES.update({
 def validate_gps(value):
     """Validate GPS value."""
     try:
-        latitude, longitude, altitude = value.split(',')
-        vol.Coerce(float)(latitude)
-        vol.Coerce(float)(longitude)
-        vol.Coerce(float)(altitude)
-    except (TypeError, ValueError, vol.Invalid):
-        raise vol.Invalid(
-            'GPS value should be of format "latitude,longitude,altitude"')
-    return value
+        parts = value.split(';')
+        if len(parts) != 3:
+            raise vol.Invalid('GPS position must have exactly 3 parts separated by semicolons')
+        
+        # Validate latitude
+        lat = float(parts[0])
+        if not -90 <= lat <= 90:
+            raise vol.Invalid('Latitude must be between -90 and 90')
+        
+        # Validate longitude
+        lon = float(parts[1])
+        if not -180 <= lon <= 180:
+            raise vol.Invalid('Longitude must be between -180 and 180')
+        
+        # Validate altitude (just check it's numeric)
+        float(parts[2])
+        
+        return value
+    except ValueError:
+        raise vol.Invalid('GPS position parts must be numeric')
+    except Exception:
+        raise vol.Invalid('Invalid GPS position format')
 
 
 VALID_SETREQ = dict(VALID_SETREQ)
