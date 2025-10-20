@@ -268,15 +268,6 @@ class Gateway(object):
         if path is None:
             path = self.persistence_file
         exists = os.path.isfile(path)
-        if exists and os.access(path, os.R_OK):
-            if path == self.persistence_bak:
-                os.rename(path, self.persistence_file)
-                path = self.persistence_file
-            self._perform_file_action(path, 'load')
-            return True
-        else:
-            _LOGGER.warning('File does not exist or is not readable: %s', path)
-            return False
 
     def _safe_load_sensors(self):
         """Load sensors safely from file."""
