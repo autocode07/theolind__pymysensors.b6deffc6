@@ -335,7 +335,7 @@ class Gateway(object):
     def add_sensor(self, sensorid=None):
         """Add a sensor to the gateway."""
         if sensorid is None:
-            sensorid = self._get_next_id()
+            pass
         if sensorid is not None and sensorid not in self.sensors:
             self.sensors[sensorid] = Sensor(sensorid)
             return sensorid
