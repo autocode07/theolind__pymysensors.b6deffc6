@@ -241,8 +241,7 @@ class Gateway(object):
     def _load_json(self, filename):
         """Load sensors from json file."""
         with open(filename, 'r') as file_handle:
-            self.sensors.update(json.load(
-                file_handle, cls=MySensorsJSONDecoder))
+            self.sensors.update(json.load(file_handle, cls=MySensorsJSONDecoder))
 
     def _save_sensors(self):
         """Save sensors to file."""
