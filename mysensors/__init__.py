@@ -302,11 +302,17 @@ class Gateway(object):
         Dynamic dispatch function for performing actions on
         specific file types.
         """
-        ext = os.path.splitext(filename)[1]
-        func = getattr(self, '_%s_%s' % (action, ext[1:]), None)
-        if func is None:
-            raise Exception('Unsupported file type %s' % ext[1:])
-        func(filename)
+        if filename.endswith('.json'):
+            if action == 'save':
+                self._save_json(filename)
+            elif action == 'load':
+                self._load_json(filename)
+        else:
+            # Default to pickle format
+            if action == 'save':
+                self._save_pickle(filename)
+            elif action == 'load':
+                self._load_pickle(filename)
 
     def alert(self, msg):
         """Tell anyone who wants to know that a sensor was updated.
