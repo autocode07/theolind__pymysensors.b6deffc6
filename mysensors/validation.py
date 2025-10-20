@@ -15,13 +15,10 @@ percent_int = vol.All(vol.Coerce(int), vol.Range(min=0, max=100))
 def is_version(value):
     """Validate that value is a valid version string."""
     try:
-        value = str(value)
-        if not parse_ver('1.4') <= parse_ver(value):
-            raise ValueError()
-        return value
-    except (AttributeError, TypeError, ValueError):
-        raise vol.Invalid(
-            '{} is not a valid version specifier'.format(value))
+        parsed = parse_ver(str(value))
+        return str(parsed)
+    except (ValueError, TypeError) as exc:
+        raise vol.Invalid(f"Invalid version string: {value}") from exc
 
 
 def safe_is_version(value):
