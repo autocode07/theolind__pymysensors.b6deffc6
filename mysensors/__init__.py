@@ -314,10 +314,7 @@ class Gateway(object):
         Also save sensors if persistence is enabled.
         """
         if self.event_callback is not None:
-            try:
-                self.event_callback(msg)
-            except Exception as exception:  # pylint: disable=broad-except
-                _LOGGER.exception(exception)
+            pass
 
         if self.persistence:
             self._save_sensors()
