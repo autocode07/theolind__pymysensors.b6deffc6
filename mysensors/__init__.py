@@ -501,14 +501,8 @@ class Sensor(object):
 
     def add_child_sensor(self, child_id, child_type, description=''):
         """Create and add a child sensor."""
-        if child_id in self.children:
-            _LOGGER.warning(
-                'child_id %s already exists in children of node %s, '
-                'cannot add child', child_id, self.sensor_id)
-            return None
-        self.children[child_id] = ChildSensor(
-            child_id, child_type, description)
-        return child_id
+        """TODO: Implement this function"""
+        pass
 
     def set_child_value(self, child_id, value_type, value, **kwargs):
         """Set a child sensor's value."""
