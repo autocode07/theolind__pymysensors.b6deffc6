@@ -343,23 +343,11 @@ class Gateway(object):
 
     def is_sensor(self, sensorid, child_id=None):
         """Return True if a sensor and its child exist."""
-        ret = sensorid in self.sensors
-        if not ret:
-            _LOGGER.warning('Node %s is unknown', sensorid)
-        if ret and child_id is not None:
-            ret = child_id in self.sensors[sensorid].children
-            if not ret:
-                _LOGGER.warning('Child %s is unknown', child_id)
-        if not ret and parse_ver(self.protocol_version) >= parse_ver('2.0'):
-            _LOGGER.info('Requesting new presentation for node %s',
-                         sensorid)
-            msg = Message(gateway=self).modify(
-                node_id=sensorid, child_id=SYSTEM_CHILD_ID,
-                type=self.const.MessageType.internal,
-                sub_type=self.const.Internal.I_PRESENTATION)
-            if self._route_message(msg):
-                self.fill_queue(msg.encode)
-        return ret
+        if sensorid not in self.sensors:
+            return False
+        if child_id is not None:
+            return child_id in self.sensors[sensorid].children
+        return True
 
     def _route_message(self, msg):
         if not isinstance(msg, Message) or \
