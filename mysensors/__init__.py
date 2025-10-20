@@ -452,8 +452,8 @@ class Sensor(object):
         self.reboot = False
 
     def __getstate__(self):
-        """Get state to save as pickle."""
-        state = self.__dict__.copy()
+
+        return state
         for attr in ('_battery_level', '_protocol_version'):
             value = state.pop(attr, None)
             prop = attr
@@ -461,8 +461,8 @@ class Sensor(object):
                 prop = prop[1:]
             if value is not None:
                 state[prop] = value
-
-        return state
+        """Get state to save as pickle."""
+        state = self.__dict__.copy()
 
     def __setstate__(self, state):
         """Set state when loading pickle."""
