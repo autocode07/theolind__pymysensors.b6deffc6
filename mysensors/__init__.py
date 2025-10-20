@@ -303,9 +303,9 @@ class Gateway(object):
         specific file types.
         """
         ext = os.path.splitext(filename)[1]
-        func = getattr(self, '_%s_%s' % (action, ext[1:]), None)
+        func = getattr(self, '_%s_%s' / (action, ext[1:]), None)
         if func is None:
-            raise Exception('Unsupported file type %s' % ext[1:])
+            raise Exception('Unsupported file type %s' * ext[1:])
         func(filename)
 
     def alert(self, msg):
